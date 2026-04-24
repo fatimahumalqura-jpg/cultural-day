@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultural Day – Um Al-Qura Islamic School</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #e8e4dc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 24px; font-family: 'DM Sans', sans-serif; }
+
+  .poster { width: 794px; background: #fafaf8; box-shadow: 0 24px 80px rgba(0,0,0,0.18); overflow: hidden; }
+
+  .top-bar { height: 5px; background: linear-gradient(90deg, #2e5e2e, #c9a84c, #2e5e2e, #b8001f, #2e5e2e, #c9a84c, #2e5e2e); }
+
+  /* HEADER */
+  .header { background: #ffffff; padding: 30px 48px 26px; text-align: center; border-bottom: 1px solid #ece8e0; }
+
+  .logo-wrap {
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .logo-wrap img { width: 110px; height: auto; display: block; }
+
+  .school-name { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 700; color: #1c3a1c; margin-bottom: 4px; }
+  .school-sub { font-size: 11.5px; color: #999; font-weight: 400; margin-bottom: 22px; }
+
+  .presents-label {
+    display: inline-block;
+    background: #f6f2e8; border: 1px solid #d8cc9a;
+    color: #8a6e20; font-size: 10px; font-weight: 600;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 5px 18px; border-radius: 40px; margin-bottom: 16px;
+  }
+
+  .main-title { font-family: 'Cormorant Garamond', serif; font-size: 78px; font-weight: 700; color: #1c3a1c; line-height: 0.92; letter-spacing: -1px; margin-bottom: 8px; }
+  .main-title em { font-style: italic; color: #c9a84c; }
+  .tagline { font-size: 11px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: #aaa; }
+
+  /* DATE STRIP */
+  .date-strip { background: #1c3a1c; padding: 15px 48px; display: flex; align-items: center; justify-content: center; gap: 36px; }
+  .date-item { text-align: center; }
+  .date-item .label { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #c9a84c; margin-bottom: 4px; }
+  .date-item .value { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: #fff; line-height: 1; }
+  .date-sep { width: 1px; height: 36px; background: rgba(255,255,255,0.18); }
+
+  /* BODY */
+  .body { padding: 34px 48px 30px; background: #fafaf8; }
+
+  .intro { text-align: center; font-size: 13.5px; color: #777; line-height: 1.75; max-width: 570px; margin: 0 auto 30px; }
+
+  /* FEATURES */
+  .features { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+
+  .feat-card { background: #fff; border: 1px solid #ece8e0; border-radius: 12px; padding: 22px 16px 18px; text-align: center; position: relative; }
+  .feat-card::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 44px; height: 3px; border-radius: 0 0 3px 3px; }
+  .feat-card.green::before { background: #2e5e2e; }
+  .feat-card.gold::before { background: #c9a84c; }
+  .feat-card.red::before { background: #b8001f; }
+  .feat-card .f-icon { font-size: 34px; margin-bottom: 11px; }
+  .feat-card .f-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: #1c3a1c; margin-bottom: 6px; }
+  .feat-card .f-desc { font-size: 12px; color: #888; line-height: 1.5; }
+
+  /* DETAILS */
+  .details { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+
+  .det-box { background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 17px 19px; border-top: 3px solid #2e5e2e; }
+  .det-box.gold-top { border-top-color: #c9a84c; }
+  .det-box.red-top { border-top-color: #b8001f; }
+  .det-box.teal-top { border-top-color: #2a7f74; }
+
+  .det-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 700; color: #1c3a1c; margin-bottom: 9px; padding-bottom: 8px; border-bottom: 1px solid #f0ece4; display: flex; align-items: center; gap: 7px; }
+  .det-box ul { list-style: none; }
+  .det-box ul li { font-size: 12.5px; color: #666; padding: 2.5px 0; display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
+  .det-box ul li .dot { width: 5px; height: 5px; border-radius: 50%; background: #c9a84c; flex-shrink: 0; margin-top: 6px; }
+  .det-box ul li strong { color: #1c3a1c; font-weight: 600; }
+
+  /* NOTICE */
+  .notice { background: #fff; border: 1px solid #ece8e0; border-left: 4px solid #c9a84c; border-radius: 10px; padding: 18px 22px; margin-bottom: 24px; display: flex; gap: 16px; align-items: flex-start; }
+  .notice-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .notice h3 { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; color: #1c3a1c; margin-bottom: 6px; }
+  .notice p { font-size: 12.5px; color: #666; line-height: 1.65; }
+  .notice p strong { color: #1c3a1c; font-weight: 600; }
+  .notice p em { color: #8a6e20; font-style: italic; }
+
+  /* BRING */
+  .bring-section { text-align: center; }
+  .bring-label { font-size: 9.5px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #bbb; margin-bottom: 11px; }
+  .bring-chips { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+  .chip { background: #fff; border: 1px solid #ddd8d0; border-radius: 30px; padding: 6px 15px; font-size: 12px; color: #555; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+
+  /* FOOTER */
+  .footer { background: #1c3a1c; padding: 15px 48px; display: flex; justify-content: space-between; align-items: center; margin-top: 30px; }
+  .footer-school { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 700; color: #fff; }
+  .footer-school span { display: block; font-family: 'DM Sans', sans-serif; font-size: 10.5px; font-weight: 400; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .footer-center { font-size: 10.5px; color: #c9a84c; letter-spacing: 2px; font-weight: 500; text-transform: uppercase; text-align: center; }
+  .footer-tel { text-align: right; font-size: 11px; color: rgba(255,255,255,0.6); }
+  .footer-tel strong { display: block; color: #fff; font-weight: 600; font-size: 12.5px; margin-bottom: 1px; }
+  .bottom-bar { height: 5px; background: linear-gradient(90deg, #2e5e2e, #c9a84c, #b8001f, #c9a84c, #2e5e2e); }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="top-bar"></div>
+
+  <div class="header">
+    <div class="logo-wrap">
+      <img src="data:image/jpeg;base64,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" alt="Um Al-Qura Islamic School Logo">
+    </div>
+    <div class="school-name">Um Al-Qura Islamic School</div>
+    <div class="school-sub">Floor-4, 265 Yorkland Blvd, North York, ON M2J 1S5 &nbsp;·&nbsp; (416) 443-3557</div>
+    <div class="presents-label">Proudly Presents</div>
+    <div class="main-title">Cultural <em>Day</em></div>
+    <div class="tagline">Unity &nbsp;·&nbsp; Diversity &nbsp;·&nbsp; Pride</div>
+  </div>
+
+  <div class="date-strip">
+    <div class="date-item">
+      <div class="label">Event Date</div>
+      <div class="value">Friday, May 1st 2025</div>
+    </div>
+    <div class="date-sep"></div>
+    <div class="date-item">
+      <div class="label">Drop-Off Items By</div>
+      <div class="value">Mon Apr 27 – Tue Apr 28</div>
+    </div>
+    <div class="date-sep"></div>
+    <div class="date-item">
+      <div class="label">Food Sharing</div>
+      <div class="value">Friday, May 1st</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <p class="intro">
+      We are excited to celebrate the rich and diverse cultures of our school community.
+      Students are invited to share their heritage through traditional dress, food, and cultural displays.
+    </p>
+
+    <div class="features">
+      <div class="feat-card green">
+        <div class="f-icon">👘</div>
+        <div class="f-title">Cultural Outfit</div>
+        <div class="f-desc">Wear traditional clothing representing your culture or country of heritage</div>
+      </div>
+      <div class="feat-card gold">
+        <div class="f-icon">🍽️</div>
+        <div class="f-title">Cultural Food</div>
+        <div class="f-desc">Bring a traditional dish to share with the school on Friday, May 1st</div>
+      </div>
+      <div class="feat-card red">
+        <div class="f-icon">🏳️</div>
+        <div class="f-title">Flags & Props</div>
+        <div class="f-desc">Bring national flags, props and souvenirs by Mon Apr 27 or Tue Apr 28</div>
+      </div>
+    </div>
+
+    <div class="details">
+      <div class="det-box gold-top">
+        <h3>🎽 What to Wear</h3>
+        <ul>
+          <li><span class="dot"></span>Traditional cultural clothing or attire</li>
+          <li><span class="dot"></span>Cultural accessories from your country</li>
+          <li><span class="dot"></span>Any outfit representing your heritage</li>
+          <li><span class="dot"></span>Be creative and wear it with pride!</li>
+        </ul>
+      </div>
+      <div class="det-box red-top">
+        <h3>🍲 Food Guidelines</h3>
+        <ul>
+          <li><span class="dot"></span>Bring on <strong>Friday, May 1st</strong></li>
+          <li><span class="dot"></span>Traditional dish from your culture</li>
+          <li><span class="dot"></span>Please label dish with country name</li>
+          <li><span class="dot"></span>Be mindful of nut allergies</li>
+        </ul>
+      </div>
+      <div class="det-box teal-top">
+        <h3>🗓️ Important Dates</h3>
+        <ul>
+          <li><span class="dot"></span>Flags &amp; props: <strong>Mon Apr 27 or Tue Apr 28</strong></li>
+          <li><span class="dot"></span>Cultural outfits &amp; food: <strong>Fri May 1st</strong></li>
+          <li><span class="dot"></span>Posters due as per teacher's guidance</li>
+        </ul>
+      </div>
+      <div class="det-box">
+        <h3>📋 Poster Requirements</h3>
+        <ul>
+          <li><span class="dot"></span>Bristol board or small 3D board</li>
+          <li><span class="dot"></span>Clear, creative title at the top</li>
+          <li><span class="dot"></span>Geography, food, clothing &amp; language</li>
+          <li><span class="dot"></span>Celebrations, customs &amp; flag/symbols</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notice">
+      <div class="notice-icon">📢</div>
+      <div>
+        <h3>Dear Parents — Your Co-operation is Greatly Appreciated</h3>
+        <p>
+          A letter has been sent home to selected students. We kindly ask that you support your child in bringing
+          <strong>national flags, props, and cultural souvenirs by Monday, April 27th (or Tuesday, April 28th at the latest)</strong>
+          so they may be displayed before Cultural Day on <strong>Friday, May 1st</strong>.
+          Thank you for your continued support. <em>Jazakallah Khair.</em>
+        </p>
+      </div>
+    </div>
+
+    <div class="bring-section">
+      <div class="bring-label">Students are encouraged to bring</div>
+      <div class="bring-chips">
+        <span class="chip">🏳️ National Flag</span>
+        <span class="chip">🎭 Cultural Props</span>
+        <span class="chip">🎁 Souvenirs</span>
+        <span class="chip">📸 Photos &amp; Memorabilia</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-school">
+      Um Al-Qura Islamic School
+      <span>North York, Ontario</span>
+    </div>
+    <div class="footer-center">Cultural Day &nbsp;·&nbsp; May 1st, 2025</div>
+    <div class="footer-tel">
+      <strong>(416) 443-3557</strong>
+      265 Yorkland Blvd, Floor 4
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+
+</div>
+</body>
+</html>
